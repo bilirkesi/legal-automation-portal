@@ -1,0 +1,122 @@
+[
+  {
+    "plugin": "legal-builder-hub",
+    "total": 11,
+    "yes": 11,
+    "partial": 0,
+    "no": 0,
+    "ready_ratio": 100,
+    "priority": "high",
+    "tr_notes": "Yönetim altyapısıdır (skill kurulumu, QA). Yargı çevresinden tamamen bağımsızdır."
+  },
+  {
+    "plugin": "commercial-legal",
+    "total": 12,
+    "yes": 8,
+    "partial": 4,
+    "no": 0,
+    "ready_ratio": 67,
+    "priority": "high",
+    "tr_notes": "TBK m. 27, 115, 158, 187 ve Türkiye resmi tatil takvimi CLAUDE.md profiline eklenmelidir."
+  },
+  {
+    "plugin": "ai-governance-legal",
+    "total": 11,
+    "yes": 6,
+    "partial": 4,
+    "no": 1,
+    "ready_ratio": 55,
+    "priority": "high",
+    "tr_notes": "KVKK yapay zekâ rehberleri ve 12. Kalkınma Planı / Ulusal Yapay Zekâ Stratejisi uyumu eklenmelidir."
+  },
+  {
+    "plugin": "corporate-legal",
+    "total": 13,
+    "yes": 6,
+    "partial": 4,
+    "no": 3,
+    "ready_ratio": 46,
+    "priority": "medium",
+    "tr_notes": "TTK m. 369/390/408/509 ve VUK 529 girilmelidir. Delaware GCL gömülü 3 araç atlanmalıdır."
+  },
+  {
+    "plugin": "legal-clinic",
+    "total": 9,
+    "yes": 4,
+    "partial": 3,
+    "no": 2,
+    "ready_ratio": 44,
+    "priority": "medium",
+    "tr_notes": "Avukatlık K. m. 35/63 öğrenci imza yetkisi sınırları ve TBB Adli Yardım Yönetmeliği eklenmelidir."
+  },
+  {
+    "plugin": "product-legal",
+    "total": 14,
+    "yes": 6,
+    "partial": 7,
+    "no": 1,
+    "ready_ratio": 43,
+    "priority": "medium",
+    "tr_notes": "TKHK m. 61, Ticari Reklam Yönetmeliği m. 14 (son 30 gün kuralı) ve Reklam Kurulu kararları eklenmelidir."
+  },
+  {
+    "plugin": "employment-legal",
+    "total": 20,
+    "yes": 7,
+    "partial": 13,
+    "no": 0,
+    "ready_ratio": 35,
+    "priority": "medium",
+    "tr_notes": "4857 sayılı İş K. m. 17 ihbar süreleri, kıdem tavanı ve 7036 SK zorunlu arabuluculuk girilmelidir."
+  },
+  {
+    "plugin": "privacy-legal",
+    "total": 9,
+    "yes": 3,
+    "partial": 6,
+    "no": 0,
+    "ready_ratio": 33,
+    "priority": "medium",
+    "tr_notes": "KVKK m. 11/13/28, standart sözleşmeler ve 72 saatlik ihlal bildirimi (2019/63) tanımlanmalıdır."
+  },
+  {
+    "plugin": "ip-legal",
+    "total": 12,
+    "yes": 3,
+    "partial": 6,
+    "no": 3,
+    "ready_ratio": 25,
+    "priority": "rewrite",
+    "tr_notes": "6769 sayılı SMK uyarlaması ve TÜRKPATENT (MarkaPatent MCP) entegrasyonu gerektirir."
+  },
+  {
+    "plugin": "law-student",
+    "total": 13,
+    "yes": 3,
+    "partial": 6,
+    "no": 4,
+    "ready_ratio": 23,
+    "priority": "rewrite",
+    "tr_notes": "ABD baro sınavı yerine HMGS (Hukuk Mesleklerine Giriş Sınavı) müfredatına göre yeniden yazılmalıdır."
+  },
+  {
+    "plugin": "regulatory-legal",
+    "total": 9,
+    "yes": 2,
+    "partial": 5,
+    "no": 2,
+    "ready_ratio": 22,
+    "priority": "rewrite",
+    "tr_notes": "Resmî Gazete, BDDK/SPK/EPDK/BTK/MASAK ve GİB özelge akışları yerel olarak bağlanmalıdır."
+  },
+  {
+    "plugin": "litigation-legal",
+    "total": 19,
+    "yes": 4,
+    "partial": 12,
+    "no": 3,
+    "ready_ratio": 21,
+    "priority": "rewrite",
+    "tr_notes": "ABD discovery (FRCP) yerine HMK m. 119/253/279 ve UYAP tevzi akışı yazılmalıdır."
+  }
+]

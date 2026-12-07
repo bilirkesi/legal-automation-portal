@@ -1,0 +1,34 @@
+{
+  "institutions": [
+    {
+      "code": "UYAP",
+      "name": "Ulusal Yargı Ağı Bilişim Sistemi",
+      "format": ".udf (ZIP + content.xml)"
+    },
+    {
+      "code": "YARGITAY",
+      "name": "T.C. Yargıtay Başkanlığı",
+      "mcp_tool": "search_yargitay_decisions"
+    },
+    {
+      "code": "DANISTAY",
+      "name": "T.C. Danıştay Başkanlığı",
+      "mcp_tool": "search_danistay_decisions"
+    },
+    {
+      "code": "AYM",
+      "name": "T.C. Anayasa Mahkemesi",
+      "mcp_tool": "search_anayasa_decisions"
+    },
+    {
+      "code": "KVKK",
+      "name": "Kişisel Verileri Koruma Kurumu",
+      "mcp_tool": "search_kvkk_decisions"
+    },
+    {
+      "code": "KIK",
+      "name": "Kamu İhale Kurumu",
+      "mcp_tool": "search_kik_decisions"
+    }
+  ]
+}

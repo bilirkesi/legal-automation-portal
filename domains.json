@@ -1,0 +1,55 @@
+{
+  "project": "Açık Hukuk Otomasyonu (Legal Tech & AI Portal)",
+  "version": "1.0.0",
+  "modules": [
+    {
+      "id": "claude-for-legal-tr",
+      "title": "Claude for Legal: Türk Hukuku Adaptasyonu",
+      "subtitle": "12 Plugin, 151 Skill Analizi & Yerel CLAUDE.md Mimarisi",
+      "badge": "Uyum Matrisi",
+      "stats": {
+        "plugins": 12,
+        "skills": 151,
+        "ready_tr": 60,
+        "adaptable_tr": 75,
+        "rewrite_tr": 16
+      }
+    },
+    {
+      "id": "yargi-mcp-ekosistemi",
+      "title": "Yargı MCP & Semantik Hukuk Verisi",
+      "subtitle": "Yargıtay, Danıştay, AYM, KİK ve Bedesten Protokol Köprüsü",
+      "badge": "33 MCP Aracı",
+      "stats": {
+        "databases": 9,
+        "chambers": 79,
+        "tools": 33
+      }
+    },
+    {
+      "id": "uyap-udf-toolkit",
+      "title": "UYAP .UDF & Belge Ön İşleme Hattı",
+      "subtitle": "ZIP/XML Ayrıştırma, Toplu PDF/Markdown Dönüşümü ve TIFF OCR",
+      "badge": "Preprocessing",
+      "stats": {
+        "formats": [
+          "UDF",
+          "XML",
+          "DOCX",
+          "PDF",
+          "TIFF"
+        ]
+      }
+    },
+    {
+      "id": "bilirkisi-multi-agent",
+      "title": "Multi-Agent Bilirkişi İş Akışı & Kokpit",
+      "subtitle": "4 Ajanlı Orkestrasyon, Google Drive Hiyerarşisi & NotebookLM Bilgi Odası",
+      "badge": "Otonom Sistem",
+      "stats": {
+        "agents": 4,
+        "logs_format": "YYYYAAGG_SSDK.csv"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açık Hukuk Otomasyonu — Legal AI & Bilirkişi Çalışma Portalı</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --green: #22c55e; --yellow: #eab308; --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    header h1 { font-size: 1.25rem; color: var(--accent); }
+    nav button { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; margin-left: 0.4rem; border-radius: 6px; cursor: pointer; transition: 0.15s; }
+    nav button:hover { border-color: var(--accent); }
+    nav button.active { background: var(--accent); color: #0f172a; font-weight: 600; border-color: var(--accent); }
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .b-green { background: rgba(34,197,94,0.15); color: var(--green); }
+    .b-yellow { background: rgba(234,179,8,0.15); color: var(--yellow); }
+    .b-red { background: rgba(239,68,68,0.15); color: var(--red); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--surface); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #0b1120; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; }
+    .cockpit-box { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-top: 1.25rem; }
+    input[type="range"], input[type="number"], select { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.45rem; border-radius: 4px; }
+    pre { background: #0b1120; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; color: #cbd5e1; border: 1px solid var(--border); }
+    .btn-primary { background: var(--accent); color: #0f172a; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚖️ Açık Hukuk Otomasyonu Portalı</h1>
+    <nav>
+      <button class="active" onclick="switchView('overview', this)">Genel Bakış</button>
+      <button onclick="switchView('matrix', this)">Claude TR Uyum Matrisi</button>
+      <button onclick="switchView('cockpit', this)">Bilirkişi Otonom Kokpiti</button>
+      <button onclick="switchView('skills', this)">Skill & CLAUDE.md Üretici</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="view active">
+      <h2>Türk Hukuk Teknolojileri & Multi-Agent Bilgi Tabanı</h2>
+      <p style="color:var(--muted)">Claude for Legal, Yargı MCP, UYAP UDF-Toolkit ve 4 Ajanlı Bilirkişi İş Akışları için çalışma ve simülasyon ortamı.</p>
+      <div class="grid" id="module-cards"></div>
+    </section>
+
+    <section id="matrix" class="view">
+      <h2>Claude for Legal — Türk Hukuku Uygulanabilirlik Matrisi (12 Plugin / 151 Skill)</h2>
+      <div style="margin: 1rem 0;">
+        <label>Öncelik Filtresi: </label>
+        <select id="priorityFilter" onchange="renderMatrix()">
+          <option value="all">Tümü (12 Plugin)</option>
+          <option value="high">Önce Kurulacaklar (🟢 > %50)</option>
+          <option value="medium">Orta Eforla Verimli (🟢 %30 - %50)</option>
+          <option value="rewrite">Yerel Yeniden Yazım Gerekenler (🟢 < %30)</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Plugin</th>
+            <th>Toplam</th>
+            <th>🟢 Hazır</th>
+            <th>🟡 Profil+MCP</th>
+            <th>🔴 Yeniden Yazım</th>
+            <th>Türk Hukuku Adaptasyon Notu</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </section>
+
+    <section id="cockpit" class="view">
+      <h2>Bilirkişi Otonom Paneli — Örnek Dosya Simülasyonu (2025/129 E.)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>📁 Mahkeme & Dosya Metaverisi</h3>
+          <p><strong>Mahkeme:</strong> İstanbul 13. Asliye Ticaret Mahkemesi (IST_13_ATM)</p>
+          <p><strong>Dosya / Konu:</strong> 2025/129 E. — Taşıma / Lojistik Tazminatı</p>
+          <p><strong>Dayanak:</strong> HMK m. 266-279 & TTK m. 882-886</p>
+          <p><strong>Log Dosyası:</strong> <code>00_Sistem_Loglari/2026/20260514_1132.csv</code></p>
+        </div>
+        <div class="card">
+          <h3>🤖 Multi-Agent Boru Hattı Durumu</h3>
+          <p><span class="badge b-green">TAMAMLANDI</span> <strong>Ajan 1 (Tasnifçi):</strong> 3 .UDF + 1 .TIFF → PDF & NotebookLM_Sources</p>
+          <p><span class="badge b-green">TAMAMLANDI</span> <strong>Ajan 2 (Analist):</strong> Dava Kimlik Kartı & Kronoloji çıkarıldı</p>
+          <p><span class="badge b-yellow">AKTİF</span> <strong>Ajan 3 (Mevzuat):</strong> TTK 886 Sınırlı Sorumluluk & Kurye Log Çelişkisi (75 dk fark)</p>
+          <p><span class="badge b-red">ONAY BEKLİYOR</span> <strong>Ajan 4 (Yazar):</strong> Asil_Rapor_V1.docx taslağı hazır</p>
+        </div>
+      </div>
+
+      <div class="cockpit-box">
+        <h3>🧮 Dinamik Teknik Hesaplama Modülü (TTK m. 886 SDR & Müterafik Kusur)</h3>
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1rem; align-items:center;">
+          <div>
+            <label>Ürün Bedeli (TL): </label>
+            <input type="number" id="productVal" value="62000" oninput="calcSdr()" />
+          </div>
+          <div>
+            <label>SDR Üst Sınırı (TL Karşılığı): </label>
+            <input type="number" id="sdrLimit" value="4850" oninput="calcSdr()" />
+          </div>
+          <div>
+            <label>Müterafik Kusur Oranı (%): <strong id="faultLabel">50</strong>%</label><br/>
+            <input type="range" id="faultSlider" min="0" max="100" value="50" oninput="calcSdr()" />
+          </div>
+        </div>
+        <p style="margin-top:1rem; font-size:1.05rem;">
+          <strong>Hesaplanan Kusur İndirimli Tutar:</strong> <span id="faultResult" style="color:var(--accent)">31.000,00 TL</span> |
+          <strong>TTK 886 Sınırlı Sorumluluk Tavanı:</strong> <span id="sdrResult" style="color:var(--green)">4.850,00 TL</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="view">
+      <h2>Türk Hukuku Pratik Profili (CLAUDE.md) & Ajan Beceri Şablonu</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">Claude Code veya Bilirkişi Gem ajanlarınız için yerel mevzuat ve minimum yetki kurallarını içeren şablonu indirin.</p>
+      <pre id="claude-template"></pre>
+      <button class="btn-primary" onclick="downloadTemplate()">CLAUDE.md Şablonunu İndir</button>
+    </section>
+  </main>
+
+  <script>
+    const MODULES = [
+      { title: "Claude for Legal (TR)", desc: "12 Plugin ve 151 Skill'in KVKK, TTK, TBK ve HMK uyumluluk haritası.", badge: "60 Hazır / 75 Profil+MCP" },
+      { title: "Yargı MCP & Semantik Arama", desc: "Yargıtay, Danıştay, AYM, KİK ve Bedesten kararlarını Markdown olarak çeken 33 MCP aracı.", badge: "Açık Kaynak MCP" },
+      { title: "UYAP .UDF & TIFF Ön İşleme", desc: "Sıkıştırılmış XML tabanlı .udf belgelerini ve çok sayfalı TIFF taramalarını toplu PDF/MD'ye çevirme hattı.", badge: "Python Preprocessing" },
+      { title: "Multi-Agent Bilirkişi Kokpiti", desc: "Mahkeme bazlı Google Drive hiyerarşisi, YYYYAAGG_SSDK loglama ve NotebookLM Bilgi Odası.", badge: "4 Otonom Ajan" }
+    ];
+
+    const MATRIX = [
+      { plugin: "legal-builder-hub", total: 11, yes: 11, partial: 0, no: 0, priority: "high", note: "Yönetim ve QA altyapısı; yargı çevresinden bağımsız doğrudan çalışır." },
+      { plugin: "commercial-legal", total: 12, yes: 8, partial: 4, no: 0, priority: "high", note: "TBK m. 27, 115, 158 ve Türkiye resmi tatil takvimi CLAUDE.md profiline girilmelidir." },
+      { plugin: "ai-governance-legal", total: 11, yes: 6, partial: 4, no: 1, priority: "high", note: "KVKK yapay zekâ rehberleri ve Ulusal Yapay Zekâ Stratejisi uyumu eklenmelidir." },
+      { plugin: "corporate-legal", total: 13, yes: 6, partial: 4, no: 3, priority: "medium", note: "TTK m. 369/390/408/509 ve VUK 529 eklenmeli; Delaware GCL araçları atlanmalıdır." },
+      { plugin: "legal-clinic", total: 9, yes: 4, partial: 3, no: 2, priority: "medium", note: "Avukatlık K. m. 35/63 öğrenci imza yetkisi sınırları ve TBB Adli Yardım Yönetmeliği eklenmelidir." },
+      { plugin: "product-legal", total: 14, yes: 6, partial: 7, no: 1, priority: "medium", note: "TKHK m. 61 ve Ticari Reklam Yönetmeliği m. 14 (son 30 gün kuralı) eklenmelidir." },
+      { plugin: "employment-legal", total: 20, yes: 7, partial: 13, no: 0, priority: "medium", note: "4857 sayılı İş K. m. 17 ihbar süreleri ve 7036 SK zorunlu arabuluculuk girilmelidir." },
+      { plugin: "privacy-legal", total: 9, yes: 3, partial: 6, no: 0, priority: "medium", note: "KVKK m. 11/13/28 ve 72 saatlik ihlal bildirimi (2019/63) kuralı tanımlanmalıdır." },
+      { plugin: "ip-legal", total: 12, yes: 3, partial: 6, no: 3, priority: "rewrite", note: "6769 sayılı SMK ve TÜRKPATENT (MarkaPatent MCP) entegrasyonu gerektirir." },
+      { plugin: "law-student", total: 13, yes: 3, partial: 6, no: 4, priority: "rewrite", note: "HMGS (Hukuk Mesleklerine Giriş Sınavı) müfredatına göre yeniden yazılmalıdır." },
+      { plugin: "regulatory-legal", total: 9, yes: 2, partial: 5, no: 2, priority: "rewrite", note: "Resmî Gazete, BDDK/SPK/EPDK/BTK/MASAK ve GİB özelgeleri bağlanmalıdır." },
+      { plugin: "litigation-legal", total: 19, yes: 4, partial: 12, no: 3, priority: "rewrite", note: "ABD discovery kuralları yerine HMK m. 119/253/279 ve UYAP tevzi akışı yazılmalıdır." }
+    ];
+
+    const TEMPLATE_TEXT = `# CLAUDE.md — Türk Hukuku & Bilişim Bilirkişiliği Pratik Profili
+## 1. Yargı Çevresi ve Emredici Normlar
+- Varsayılan Yargı Çevresi: Türkiye Cumhuriyeti (ABD/GDPR varsayımlarını devre dışı bırak).
+- Temel Mevzuat: 6098 s. TBK, 6102 s. TTK, 6100 s. HMK (özellikle m. 266-287 Bilirkişilik), 6698 s. KVKK.
+- Kaynak Gösterimi: Her hukuki/teknik tespit mutlaka dosya sayfa numarasına veya kanun maddesine dayandırılmalıdır.
+
+## 2. Yerel MCP Sunucuları
+- yargi-mcp: Yargıtay, Danıştay, AYM, KİK ve Bedesten içtihat sorguları (Markdown çıktı).
+- mevzuat-mcp: Güncel kanun ve yönetmelik metinleri doğrulaması.
+
+## 3. Bilirkişi Klasör & Loglama Protokolü (Minimum Yetki)
+- Kök Dizin: Bilirksilik_Otonom_Sistemi_2026/[MAHKEME_KODU]/[ESAS_NO]/
+- Log Formatı: 00_Sistem_Loglari/YYYY/YYYYAAGG_SSDK.csv
+- İnsan Denetimi: Tüm çıktılar taslak niteliğindedir; nihai kanaat ve imza bilirkişiye aittir.`;
+
+    function switchView(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderModules() {
+      const container = document.getElementById('module-cards');
+      container.innerHTML = MODULES.map(m => `
+        <div class="card">
+          <span class="badge b-green">${m.badge}</span>
+          <h3 style="margin-top:0.6rem">${m.title}</h3>
+          <p style="color:var(--muted); font-size:0.9rem">${m.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderMatrix() {
+      const filter = document.getElementById('priorityFilter').value;
+      const rows = MATRIX.filter(r => filter === 'all' || r.priority === filter);
+      document.getElementById('matrix-body').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.plugin}</strong></td>
+          <td>${r.total}</td>
+          <td><span class="badge b-green">${r.yes}</span></td>
+          <td><span class="badge b-yellow">${r.partial}</span></td>
+          <td><span class="badge b-red">${r.no}</span></td>
+          <td style="font-size:0.88rem; color:var(--muted)">${r.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function calcSdr() {
+      const val = parseFloat(document.getElementById('productVal').value) || 0;
+      const sdr = parseFloat(document.getElementById('sdrLimit').value) || 0;
+      const fault = parseFloat(document.getElementById('faultSlider').value) || 0;
+      document.getElementById('faultLabel').innerText = fault;
+      const afterFault = val * (1 - fault / 100);
+      document.getElementById('faultResult').innerText = afterFault.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
+      document.getElementById('sdrResult').innerText = Math.min(afterFault, sdr).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' TL';
+    }
+
+    function downloadTemplate() {
+      const blob = new Blob([TEMPLATE_TEXT], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'CLAUDE.md';
+      a.click();
+    }
+
+    renderModules();
+    renderMatrix();
+    document.getElementById('claude-template').innerText = TEMPLATE_TEXT;
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "paths": {
+    "root": "Bilirksilik_Otonom_Sistemi_2026",
+    "logs": "00_Sistem_Loglari",
+    "tools": "Araclar",
+    "mahkeme_root": "IST_13_ATM"
+  },
+  "logging": {
+    "folder_hierarchy": "YYYY",
+    "filename_format": "YYYYAAGG_SSDK",
+    "extension": ".csv"
+  },
+  "tool_configs": {
+    "udf_converter": "Araclar/UDF_Toolkit/src/main.py",
+    "tiff_converter": "Araclar/Gorsel_Isleyici/tiff_to_pdf.py",
+    "font_path": "Araclar/Resources/arial.ttf"
+  },
+  "optional_features": {
+    "enable_sha256_hash": false,
+    "default_contributory_fault": 0.5
+  }
+}
