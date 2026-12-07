@@ -26,7 +26,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           # Eğer ana dizinde legal-automation-portal klasörü varsa alt satırı 'legal-automation-portal/site' yapın:
-          path: 'legal-automation-portal/site'
+          path: 'site'
 
   deploy:
     environment:
